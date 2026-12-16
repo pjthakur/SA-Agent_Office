@@ -1,0 +1,5 @@
+---
+description: scalableAnnotations application architecture and operating boundaries
+alwaysApply: true
+---
+Read AGENTS.md, PROJECT_STATUS.md and HANDOFF.md before changing behavior. Keep Next.js management separate from the persistent worker. Use only the official subscription-authenticated Claude CLI with fail-closed billing safeguards. Never add API-billed fallback, extract credentials or enable unrestricted execution. Kuchu Puchu is the existing Dot and permanent COO. Preserve recorded task/configuration/artifact versions; revocations apply immediately. Never present simulation as genuine work. Update tests and the known-limitation record when scope changes.

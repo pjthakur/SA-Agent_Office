@@ -1,0 +1,172 @@
+/* The background is painted once. Only the sticky chrome and welcome panel
+   sample the pixels behind them, so a long list never creates a blur per row. */
+@layer components {
+  .workspace-atmosphere {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+    background:
+      radial-gradient(
+        ellipse 50% 52% at 78% 6%,
+        color-mix(in srgb, var(--mist) 25%, transparent),
+        transparent
+      ),
+      radial-gradient(
+        ellipse 50% 72% at 20% 80%,
+        color-mix(in srgb, var(--lagoon) 12%, transparent),
+        transparent
+      ),
+      var(--background);
+  }
+  .workspace-atmosphere::before,
+  .workspace-atmosphere::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: var(--orb-opacity);
+  }
+  .workspace-atmosphere::before {
+    background:
+      radial-gradient(
+        circle clamp(18rem, 26vw, 60rem) at 22% 4%,
+        var(--mist),
+        color-mix(in srgb, var(--lagoon) 85%, transparent) 37%,
+        transparent 78%
+      ),
+      radial-gradient(
+        circle clamp(18rem, 30vw, 68rem) at 105% 49%,
+        var(--lagoon),
+        transparent 79%
+      ),
+      radial-gradient(
+        circle clamp(20rem, 30vw, 60rem) at 60% 112%,
+        var(--mist),
+        transparent 80%
+      );
+  }
+  .workspace-atmosphere::after {
+    background:
+      radial-gradient(
+        circle clamp(20rem, 34vw, 68rem) at 88% 4%,
+        color-mix(in srgb, var(--sunlight) 55%, transparent),
+        color-mix(in srgb, var(--clay) 34%, transparent) 34%,
+        transparent 92%
+      ),
+      radial-gradient(
+        circle clamp(13rem, 20vw, 42rem) at 20% 94%,
+        color-mix(in srgb, var(--coral) 80%, transparent),
+        transparent 82%
+      );
+  }
+  .glass-panel,
+  .glass-chrome {
+    background-color: var(--card);
+    border-color: var(--border);
+    box-shadow: var(--panel-shadow);
+  }
+  .glass-panel {
+    background-color: color-mix(
+      in srgb,
+      var(--card) var(--glass-density),
+      transparent
+    );
+    border-color: var(--glass-edge);
+  }
+  .glass-chrome {
+    background-color: color-mix(
+      in srgb,
+      var(--card) var(--glass-chrome-density),
+      transparent
+    );
+    border-color: var(--glass-edge);
+    backdrop-filter: blur(var(--glass-blur)) saturate(130%);
+    box-shadow:
+      inset 0 1px 0 var(--glass-highlight),
+      0 5px 20px #061d2c07;
+  }
+  .glass-navigation {
+    background-color: color-mix(in srgb, var(--sidebar) 83%, transparent);
+    backdrop-filter: blur(var(--glass-blur)) saturate(118%);
+    border-color: var(--glass-edge);
+  }
+  .glass-welcome {
+    background-image: linear-gradient(
+      103deg,
+      var(--glass-highlight),
+      transparent 65%
+    );
+    box-shadow:
+      var(--panel-shadow),
+      inset 0 1px 0 var(--glass-highlight);
+  }
+  /* Both images use the same framing. The gradient dissolves the photo into
+     the panel, leaving the heading, date and controls on a quiet surface. */
+  .hq-landscape {
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: url("/brand/pavilion-dusk.webp") 72% 47% / cover no-repeat;
+  }
+  :root[data-theme="light"] .hq-landscape {
+    background-image: url("/brand/pavilion-day.webp");
+  }
+  :root[data-palette="monochrome"] .hq-landscape {
+    filter: grayscale(100%);
+  }
+  .glass-welcome .hq-landscape {
+    left: auto;
+    width: min(75%, 64rem);
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      #00000010 19%,
+      #0000003b 34%,
+      #000 60%
+    );
+  }
+  .hq-landscape[data-scale="login"] {
+    background-position: 72% 50%;
+    mask-image: linear-gradient(105deg, #0004, #0009 32%, black 65%);
+  }
+  /* Stack the landscape on phones. Removing the artwork also releases its space. */
+  @container (width < 40rem) {
+    .glass-welcome .hq-landscape {
+      position: relative;
+      width: 100%;
+      height: clamp(6rem, 31cqi, 11rem);
+      margin-bottom: -1.25rem;
+      mask-image: linear-gradient(to bottom, black 56%, transparent 100%);
+    }
+  }
+  @media (width < 64rem) {
+    .hq-landscape[data-scale="login"] {
+      background-position: 78% 50%;
+      mask-image: linear-gradient(to bottom, #000b, #0005 55%, #000a);
+    }
+  }
+  /* Native preferences and the workspace switch independently disable glass. */
+  :root[data-glass="off"] :is(.workspace-atmosphere, .hq-landscape) {
+    display: none;
+  }
+  :root[data-glass="off"] :is(.glass-panel, .glass-chrome, .glass-navigation) {
+    backdrop-filter: none;
+    background-color: var(--card);
+    border-color: var(--border);
+  }
+  @media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+    .workspace-atmosphere,
+    .hq-landscape {
+      display: none;
+    }
+    .glass-panel,
+    .glass-chrome,
+    .glass-navigation {
+      backdrop-filter: none;
+      background-color: var(--card);
+      border-color: var(--border);
+    }
+  }
+}

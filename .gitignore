@@ -1,0 +1,13 @@
+node_modules/
+.next/
+data/
+backups/
+workspaces/
+playwright-report/
+test-results/
+generated_images/
+.test-runtime/
+*.tsbuildinfo
+.env*
+!.env.example
+*.log

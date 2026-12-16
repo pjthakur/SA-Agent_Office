@@ -1,0 +1,800 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "./glass.css";
+
+/* One theme for the whole app, under shadcn/ui's token names. Screens use them
+   through Tailwind (bg-card, text-muted-foreground) and never raw colours. */
+:root {
+  --background: #0d1c24;
+  --foreground: #effaf8;
+  --card: #152a33;
+  --card-foreground: #effaf8;
+  --popover: #19323b;
+  --popover-foreground: #effaf8;
+  --primary: #73ddc9;
+  --primary-foreground: #082722;
+  --secondary: #203943;
+  --secondary-foreground: #effaf8;
+  --muted: #1e343d;
+  --muted-foreground: #baccd0;
+  --accent: #263f47;
+  --accent-foreground: #f3fffc;
+  --selected: #16423f;
+  --link: #88ead6;
+  --destructive: #ffb1a6;
+  --destructive-muted: #472327;
+  --sky: #acd9f7;
+  --chart-1: #56d0be;
+  --chart-2: #e9c46a;
+  --chart-3: #95bcdf;
+  --chart-4: #f4a261;
+  --chart-5: #e76f51;
+  --rose: #ffbf9c;
+  --success: #a8e8be;
+  --success-muted: #173327;
+  --warning: #ffd393;
+  --warning-muted: #392b1f;
+  --info: #c1ddf4;
+  --info-muted: #25313c;
+  --border: #344952;
+  --input: #849497;
+  --ring: #75dbcb;
+  --sidebar: #0c1b23;
+  --sidebar-foreground: #c9dbdc;
+  --sidebar-primary: #73ddc9;
+  --sidebar-primary-foreground: #082722;
+  --sidebar-accent: #20363f;
+  --sidebar-accent-foreground: #f4fffd;
+  --sidebar-border: #2a4048;
+  --sidebar-ring: #88ebd9;
+  --brand-violet: #9490ff;
+  --brand-pink: #ef63a8;
+  --brand-apricot: #f7ad30;
+  --scroll-thumb: #576e76;
+  --scrim: #04161fc4;
+  --shadow: 0 16px 48px #00000080;
+  --panel-shadow: 0 6px 24px #02111826, inset 0 1px 0 #ffffff0a;
+  --lagoon: #2a9d8f;
+  --mist: #8bdfd2;
+  --sunlight: #e9c46a;
+  --clay: #f4a261;
+  --depth: #264653;
+  --coral: #e76f51;
+  --primary-end: #5dcab6;
+  --orb-opacity: 0.34;
+  --glass-edge: #ffffff26;
+  --glass-highlight: #ffffff12;
+  --glass-density: 72%;
+  --glass-chrome-density: 78%;
+  --glass-blur: 20px;
+  color-scheme: dark;
+}
+:root[data-theme="light"] {
+  --background: #edf5f3;
+  --foreground: #142f37;
+  --card: #ffffff;
+  --card-foreground: #142f37;
+  --popover: #ffffff;
+  --popover-foreground: #142f37;
+  --primary: #095c56;
+  --primary-foreground: #ffffff;
+  --secondary: #e5efed;
+  --secondary-foreground: #142f37;
+  --muted: #edf4f3;
+  --muted-foreground: #445d62;
+  --accent: #e3eeed;
+  --accent-foreground: #10272e;
+  --selected: #d8f1eb;
+  --link: #075f59;
+  --destructive: #9d3224;
+  --destructive-muted: #ffe9e6;
+  --sky: #245477;
+  --chart-1: #147f75;
+  --chart-2: #94700f;
+  --chart-3: #346894;
+  --chart-4: #c25f1c;
+  --chart-5: #a83a3a;
+  --rose: #8c4625;
+  --success: #1f573b;
+  --success-muted: #e4f3eb;
+  --warning: #76430e;
+  --warning-muted: #fff1dc;
+  --info: #244e6e;
+  --info-muted: #e8eff4;
+  --border: #d2e1de;
+  --input: #778988;
+  --ring: #096f65;
+  --sidebar: #fcfdfc;
+  --sidebar-foreground: #374f55;
+  --sidebar-primary: #095c56;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #e3efed;
+  --sidebar-accent-foreground: #142e35;
+  --sidebar-border: #d6e4e0;
+  --sidebar-ring: #096f65;
+  --brand-violet: #4338ca;
+  --brand-pink: #be185d;
+  --brand-apricot: #b93c0a;
+  --scroll-thumb: #91aaa9;
+  --scrim: #122e374d;
+  --shadow: 0 16px 48px #0b090a24;
+  --panel-shadow:
+    0 8px 28px #1837450a, 0 1px 3px #1837450a, inset 0 1px 0 #ffffffa6;
+  --primary-end: #12746a;
+  --orb-opacity: 0.42;
+  --glass-edge: #ffffffc9;
+  --glass-highlight: #ffffff75;
+  --glass-density: 66%;
+  --glass-chrome-density: 72%;
+  color-scheme: light;
+}
+
+/* Palette overrides share the same light/dark, status and accessibility rules. */
+:root[data-palette="sapphire"] {
+  --background: #001233;
+  --foreground: #f5f8ff;
+  --card: #10244a;
+  --card-foreground: #f5f8ff;
+  --popover: #14294a;
+  --popover-foreground: #f5f8ff;
+  --primary: #87c2fd;
+  --primary-end: #68b0fd;
+  --primary-foreground: #001233;
+  --secondary: #1e3152;
+  --secondary-foreground: #eaf2ff;
+  --muted: #1a2e50;
+  --muted-foreground: #bcc9e0;
+  --accent: #203a61;
+  --accent-foreground: #f5f8ff;
+  --selected: #002855;
+  --link: #aad2ff;
+  --highlight: #ffb86b;
+  --border: #33415c;
+  --input: #979dac;
+  --ring: #79bbfc;
+  --sidebar: #001845;
+  --sidebar-foreground: #d0d7e5;
+  --sidebar-accent: #1a2e50;
+  --sidebar-accent-foreground: #f5f8ff;
+  --sidebar-border: #293c60;
+  --sidebar-ring: #87c2fd;
+  --sky: #bcddfe;
+  --rose: #c0c4cd;
+  --chart-1: #4ba3fb;
+  --chart-2: #c3c9d4;
+  --chart-3: #7d90ba;
+  --chart-4: #ffb86b;
+  --chart-5: #4fd0c4;
+  --lagoon: #0466c8;
+  --mist: #87c2fd;
+  --sunlight: #ffb86b;
+  --clay: #7186b1;
+  --depth: #023e7d;
+  --coral: #979dac;
+  --scroll-thumb: #5c677d;
+  --orb-opacity: 0.25;
+  --glass-density: 80%;
+  --glass-chrome-density: 86%;
+  --panel-shadow: 0 8px 28px #00071433, inset 0 1px 0 #ffffff0a;
+}
+
+:root[data-palette="sapphire"][data-theme="light"] {
+  --background: #eef3fb;
+  --foreground: #001233;
+  --card: #ffffff;
+  --card-foreground: #001233;
+  --popover: #ffffff;
+  --popover-foreground: #001233;
+  --primary: #0353a4;
+  --primary-end: #0466c8;
+  --primary-foreground: #ffffff;
+  --secondary: #e7edf6;
+  --secondary-foreground: #001845;
+  --muted: #edf2fa;
+  --muted-foreground: #4b5365;
+  --accent: #e1eafb;
+  --accent-foreground: #001845;
+  --selected: #dcecff;
+  --link: #034384;
+  --highlight: #92450c;
+  --border: #d0d7e5;
+  --input: #7d8597;
+  --ring: #0466c8;
+  --sidebar: #f9fbff;
+  --sidebar-foreground: #33415c;
+  --sidebar-accent: #e1eafb;
+  --sidebar-accent-foreground: #001845;
+  --sidebar-border: #d5d7dd;
+  --sidebar-ring: #0466c8;
+  --sky: #0353a4;
+  --rose: #4b5365;
+  --chart-1: #0466c8;
+  --chart-2: #6b7690;
+  --chart-3: #33415c;
+  --chart-4: #b35d13;
+  --chart-5: #0b8a80;
+  --scroll-thumb: #979dac;
+  --orb-opacity: 0.26;
+  --glass-density: 76%;
+  --glass-chrome-density: 84%;
+  --panel-shadow: 0 7px 24px #0028550a, inset 0 1px 0 #ffffffb3;
+}
+
+/* Aurora keeps the broad surfaces blue and the violet tones in the glass
+   and office art. All six office paints stay constant across lighting modes. */
+:root[data-palette="aurora"] {
+  --background: #0d131c;
+  --foreground: #f4f9fc;
+  --card: #1b2537;
+  --card-foreground: #f4f9fc;
+  --popover: #212f45;
+  --popover-foreground: #f4f9fc;
+  --primary: #6edeed;
+  --primary-end: #00b5b8;
+  --primary-foreground: #021012;
+  --secondary: #212f45;
+  --secondary-foreground: #f4f9fc;
+  --muted: #212f45;
+  --muted-foreground: #c8d3e4;
+  --accent: #272640;
+  --accent-foreground: #f4f9fc;
+  --selected: #103742;
+  --link: #b6eff6;
+  --highlight: #66ecf5;
+  --border: #344560;
+  --input: #91a7ca;
+  --ring: #6edeed;
+  --sidebar: #141c29;
+  --sidebar-foreground: #c3dce9;
+  --sidebar-accent: #1b3a4b;
+  --sidebar-accent-foreground: #f4f9fc;
+  --sidebar-border: #212f45;
+  --sidebar-ring: #6edeed;
+  --sky: #bde4ef;
+  --rose: #dfc6e6;
+  --chart-1: #5fdcec;
+  --chart-2: #8fb6cf;
+  --chart-3: #b193dd;
+  --chart-4: #e27fd0;
+  --chart-5: #5f8af5;
+  --lagoon: #006466;
+  --mist: #6edeed;
+  --sunlight: #d4c9e4;
+  --clay: #7f5cad;
+  --depth: #1b3a4b;
+  --coral: #3e1f47;
+  --scroll-thumb: #3c547c;
+  --orb-opacity: 0.26;
+  --glass-density: 81%;
+  --glass-chrome-density: 86%;
+  --panel-shadow: 0 8px 28px #07090e38, inset 0 1px 0 #ffffff0a;
+}
+
+:root[data-palette="aurora"][data-theme="light"] {
+  --background: #f2f7fa;
+  --foreground: #141c29;
+  --card: #ffffff;
+  --card-foreground: #141c29;
+  --popover: #ffffff;
+  --popover-foreground: #141c29;
+  --primary: #006466;
+  --primary-end: #0b525b;
+  --primary-foreground: #ffffff;
+  --secondary: #e5edf5;
+  --secondary-foreground: #212f45;
+  --muted: #edf3f7;
+  --muted-foreground: #3c547c;
+  --accent: #eeedf7;
+  --accent-foreground: #312244;
+  --selected: #d8f1f2;
+  --link: #065a60;
+  --highlight: #0b525b;
+  --border: #c8d3e4;
+  --input: #316987;
+  --ring: #006466;
+  --sidebar: #f8fbfd;
+  --sidebar-foreground: #1b3a4b;
+  --sidebar-accent: #e5edf5;
+  --sidebar-accent-foreground: #141c29;
+  --sidebar-border: #c3dce9;
+  --sidebar-ring: #006466;
+  --sky: #144552;
+  --rose: #4d194d;
+  --chart-1: #006466;
+  --chart-2: #4b7f9b;
+  --chart-3: #583e7a;
+  --chart-4: #a02f93;
+  --chart-5: #3a5bc7;
+  --scroll-thumb: #91a7ca;
+  --orb-opacity: 0.21;
+  --glass-density: 77%;
+  --glass-chrome-density: 85%;
+  --panel-shadow: 0 7px 24px #212f450d, inset 0 1px 0 #ffffffb3;
+}
+
+/* Graphite and Monochrome share surfaces, type and glass settings. */
+:root[data-palette="graphite"],
+:root[data-palette="monochrome"] {
+  --background: #141719;
+  --foreground: #f8f9fa;
+  --card: #212529;
+  --card-foreground: #f8f9fa;
+  --popover: #242a30;
+  --popover-foreground: #f8f9fa;
+  --secondary: #2a2f34;
+  --secondary-foreground: #f8f9fa;
+  --muted: #2b2f34;
+  --muted-foreground: #c4c8cc;
+  --accent: #343a40;
+  --accent-foreground: #f8f9fa;
+  --border: #41474b;
+  --input: #899199;
+  --sidebar: #15171a;
+  --sidebar-foreground: #dee2e6;
+  --sidebar-accent: #2b2f34;
+  --sidebar-accent-foreground: #f8f9fa;
+  --sidebar-border: #343a40;
+  --sky: #dee2e6;
+  --lagoon: #6c757d;
+  --mist: #adb5bd;
+  --depth: #343a40;
+  --coral: #ced4da;
+  --scroll-thumb: #6c757d;
+  --orb-opacity: 0.15;
+  --glass-density: 84%;
+  --glass-chrome-density: 86%;
+  --panel-shadow: 0 8px 28px #07080838, inset 0 1px 0 #ffffff0a;
+}
+
+:root[data-palette="graphite"][data-theme="light"],
+:root[data-palette="monochrome"][data-theme="light"] {
+  --background: #f8f9fa;
+  --foreground: #212529;
+  --card: #ffffff;
+  --card-foreground: #212529;
+  --popover: #ffffff;
+  --popover-foreground: #212529;
+  --secondary: #e9ecef;
+  --secondary-foreground: #212529;
+  --muted: #f3f4f6;
+  --muted-foreground: #495057;
+  --accent: #e9ecef;
+  --accent-foreground: #212529;
+  --border: #dee2e6;
+  --input: #6c757d;
+  --sidebar: #f8f9fa;
+  --sidebar-foreground: #343a40;
+  --sidebar-accent: #e9ecef;
+  --sidebar-accent-foreground: #212529;
+  --sidebar-border: #dee2e6;
+  --sky: #495057;
+  --scroll-thumb: #adb5bd;
+  --orb-opacity: 0.19;
+  --glass-density: 78%;
+  --glass-chrome-density: 85%;
+  --panel-shadow: 0 6px 24px #2125290a, inset 0 1px 0 #ffffffa6;
+}
+
+:root[data-palette="graphite"] {
+  --primary: #ff6b35;
+  --primary-end: #ff885a;
+  --primary-foreground: #0e0f11;
+  --selected: #40302a;
+  --link: #ffaf90;
+  --highlight: #ff966e;
+  --ring: #ff885a;
+  --sidebar-ring: #ff885a;
+  --rose: #ffc9b3;
+  --chart-1: #ff6b35;
+  --chart-2: #dfe3e7;
+  --chart-3: #9da9b5;
+  --chart-4: #ffb899;
+  --chart-5: #74818e;
+  --sunlight: #ffc5aa;
+  --clay: #ff6b35;
+}
+
+:root[data-palette="graphite"][data-theme="light"] {
+  --selected: #ffede6;
+  --link: #913006;
+  --highlight: #a03508;
+  --control-accent: #bf410f;
+  --ring: #bf410f;
+  --sidebar-ring: #bf410f;
+  --rose: #913006;
+  --chart-1: #98330a;
+  --chart-2: #2b3035;
+  --chart-3: #5a6672;
+  --chart-4: #cf5d25;
+  --chart-5: #87929e;
+}
+
+:root[data-palette="monochrome"] {
+  --primary: #f8f9fa;
+  --primary-end: #ced4da;
+  --primary-foreground: #141719;
+  --selected: #343a40;
+  --link: #e9ecef;
+  --highlight: #dee2e6;
+  --ring: #adb5bd;
+  --sidebar-ring: #adb5bd;
+  --rose: #ced4da;
+  --chart-1: #f8f9fa;
+  --chart-2: #b0bac3;
+  --chart-3: #8f9ba6;
+  --chart-4: #d3d9df;
+  --chart-5: #707c88;
+  --sunlight: #e9ecef;
+  --clay: #85919d;
+  --scrim: #070808bf;
+}
+
+:root[data-palette="monochrome"][data-theme="light"] {
+  --primary: #212529;
+  --primary-end: #3a3f45;
+  --primary-foreground: #f8f9fa;
+  --selected: #dee2e6;
+  --link: #272d34;
+  --highlight: #141719;
+  --ring: #495057;
+  --sidebar-ring: #495057;
+  --rose: #343a40;
+  --chart-1: #141719;
+  --chart-2: #67727d;
+  --chart-3: #4b545e;
+  --chart-4: #2f363d;
+  --chart-5: #848f9b;
+  --scrim: #2125294d;
+}
+
+:root[data-palette="arctic"] {
+  --background: #071a2b;
+  --card: #102c42;
+  --popover: #112d43;
+  --muted: #1b334b;
+  --secondary: #213c55;
+  --accent: #233e55;
+  --selected: #103f56;
+  --sidebar: #091b2d;
+  --sidebar-accent: #153349;
+  --border: #334c63;
+  --sidebar-border: #28455c;
+  --primary: #8ecae6;
+  --primary-end: #7cbfe4;
+  --primary-foreground: #062538;
+  --link: #aadfff;
+  --ring: #8ecae6;
+  --sidebar-ring: #8ecae6;
+  --chart-1: #54c7ee;
+  --chart-2: #7fd8b8;
+  --chart-3: #9bb0ee;
+  --chart-4: #ffb703;
+  --chart-5: #f0806c;
+  --lagoon: #219ebc;
+  --mist: #8ecae6;
+  --sunlight: #ffb703;
+  --clay: #fb8500;
+  --depth: #023047;
+  --coral: #e58e49;
+}
+:root[data-palette="arctic"][data-theme="light"] {
+  --background: #edf5fb;
+  --card: #ffffff;
+  --popover: #ffffff;
+  --muted: #edf4f9;
+  --secondary: #e6eff6;
+  --accent: #e2eefa;
+  --selected: #d9eefb;
+  --sidebar: #fbfdff;
+  --sidebar-accent: #e0edf5;
+  --border: #d7e3ed;
+  --sidebar-border: #d4e4ef;
+  --primary: #084e74;
+  --primary-end: #0d658a;
+  --primary-foreground: #ffffff;
+  --link: #084f78;
+  --ring: #155f8d;
+  --sidebar-ring: #155f8d;
+  --chart-1: #127da9;
+  --chart-2: #1f8a6a;
+  --chart-3: #3a4f95;
+  --chart-4: #ab6305;
+  --chart-5: #b8433a;
+}
+:root[data-palette="sage"] {
+  --background: #191f18;
+  --card: #232e24;
+  --popover: #283126;
+  --muted: #30372a;
+  --secondary: #333c2e;
+  --accent: #354030;
+  --selected: #37422a;
+  --foreground: #f6f7ec;
+  --muted-foreground: #cad2bf;
+  --sidebar: #141a12;
+  --sidebar-foreground: #dce0cf;
+  --sidebar-accent: #30392b;
+  --border: #404b3b;
+  --sidebar-border: #343d31;
+  --primary: #ccd5ae;
+  --primary-end: #b1c794;
+  --primary-foreground: #19291d;
+  --link: #dceab7;
+  --ring: #ccd5ae;
+  --sidebar-ring: #ccd5ae;
+  --chart-1: #b6ce8a;
+  --chart-2: #7cb8ab;
+  --chart-3: #e3dfc0;
+  --chart-4: #d49a5f;
+  --chart-5: #e56f5a;
+  --lagoon: #a7b98a;
+  --mist: #ccd5ae;
+  --sunlight: #fefae0;
+  --clay: #d4a373;
+  --depth: #41563d;
+  --coral: #faedcd;
+}
+:root[data-palette="sage"][data-theme="light"] {
+  --background: #f6f7ee;
+  --card: #fffffc;
+  --popover: #fffefb;
+  --muted: #f1f3e9;
+  --secondary: #ecefe3;
+  --accent: #e9eddf;
+  --selected: #e9edc9;
+  --foreground: #253527;
+  --muted-foreground: #515e4d;
+  --sidebar: #fcfcf7;
+  --sidebar-foreground: #454e3f;
+  --sidebar-accent: #e9edde;
+  --border: #dfe3d6;
+  --sidebar-border: #dde1d1;
+  --primary: #394e32;
+  --primary-end: #52693e;
+  --primary-foreground: #ffffff;
+  --link: #3c572c;
+  --ring: #50693e;
+  --sidebar-ring: #50693e;
+  --chart-1: #677d4a;
+  --chart-2: #2d6b66;
+  --chart-3: #4a4632;
+  --chart-4: #a85a1c;
+  --chart-5: #ad3f3f;
+  --orb-opacity: 0.57;
+}
+
+@theme inline {
+  --color-*: initial;
+  --color-white: #fff;
+  --color-black: #000;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-control-accent: var(--control-accent, var(--primary));
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-selected: var(--selected);
+  --color-link: var(--link);
+  --color-highlight: var(--highlight, var(--link));
+  --color-destructive: var(--destructive);
+  --color-destructive-muted: var(--destructive-muted);
+  --color-success: var(--success);
+  --color-success-muted: var(--success-muted);
+  --color-warning: var(--warning);
+  --color-warning-muted: var(--warning-muted);
+  --color-info: var(--info);
+  --color-info-muted: var(--info-muted);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--primary);
+  --color-sidebar-primary-foreground: var(--primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-brand-violet: var(--brand-violet);
+  --color-brand-pink: var(--brand-pink);
+  --color-brand-apricot: var(--brand-apricot);
+  --color-scroll-thumb: var(--scroll-thumb);
+  --color-scrim: var(--scrim);
+  --color-sky: var(--sky);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-rose: var(--rose);
+  --color-lagoon: var(--lagoon);
+  --color-mist: var(--mist);
+  --color-sunlight: var(--sunlight);
+  --color-clay: var(--clay);
+  --color-depth: var(--depth);
+  --color-primary-end: var(--primary-end);
+  --shadow-panel: var(--panel-shadow);
+  --shadow-float: var(--shadow);
+  --font-sans: var(--font-inter), Inter, ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@theme {
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 9px;
+  --radius-xl: 14px;
+  --breakpoint-xs: 30rem;
+  --breakpoint-3xl: 112.5rem;
+  --breakpoint-4xl: 160rem;
+  --spacing-gutter: clamp(1rem, 1.6vw, 2rem);
+  --animate-saving: saving 1.2s ease-in-out infinite;
+  --animate-trace: trace 3.5s linear infinite;
+  --animate-flow: flow 700ms linear infinite;
+  @keyframes saving {
+    50% {
+      opacity: 0.35;
+    }
+  }
+  /* A running stage hands over to the next one. */
+  @keyframes flow {
+    to {
+      background-position-x: 10px;
+    }
+  }
+  @keyframes trace {
+    to {
+      --trace-angle: 360deg;
+    }
+  }
+}
+@property --trace-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@custom-variant light (:root[data-theme="light"] &);
+@custom-variant dark (:root:not([data-theme="light"]) &);
+/* Fingers, or a window too narrow for small targets. */
+@custom-variant touch {
+  @media (pointer: coarse), (width <= 48rem) {
+    @slot;
+  }
+}
+/* Screens whose lists scroll inside the window rather than lengthening it. */
+@custom-variant fit (@media (width >= 64rem) and (height >= 40rem));
+
+/* State variants and the scrollbar utility from shadcn/ui (MIT). */
+@custom-variant data-open {
+  &:where([data-state="open"]),
+  &:where([data-open]:not([data-open="false"])) {
+    @slot;
+  }
+}
+
+@custom-variant data-closed {
+  &:where([data-state="closed"]),
+  &:where([data-closed]:not([data-closed="false"])) {
+    @slot;
+  }
+}
+
+@custom-variant data-checked {
+  &:where([data-state="checked"]),
+  &:where([data-checked]:not([data-checked="false"])) {
+    @slot;
+  }
+}
+
+@custom-variant data-unchecked {
+  &:where([data-state="unchecked"]),
+  &:where([data-unchecked]:not([data-unchecked="false"])) {
+    @slot;
+  }
+}
+
+@custom-variant data-selected {
+  &:where([data-selected="true"]) {
+    @slot;
+  }
+}
+
+@custom-variant data-disabled {
+  &:where([data-disabled="true"]),
+  &:where([data-disabled]:not([data-disabled="false"])) {
+    @slot;
+  }
+}
+
+@custom-variant data-active {
+  &:where([data-state="active"]),
+  &:where([data-active]:not([data-active="false"])) {
+    @slot;
+  }
+}
+
+@custom-variant data-horizontal {
+  &:where([data-orientation="horizontal"]) {
+    @slot;
+  }
+}
+
+@custom-variant data-vertical {
+  &:where([data-orientation="vertical"]) {
+    @slot;
+  }
+}
+
+@utility no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+    outline-color: var(--ring);
+    scrollbar-width: thin;
+    scrollbar-color: var(--scroll-thumb) transparent;
+  }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  button:not(:disabled),
+  summary,
+  select:not(:disabled) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--info-muted);
+    color: var(--foreground);
+  }
+  pre {
+    max-width: 100%;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  #founder-approvals,
+  #workspace-content {
+    scroll-margin-top: 4.5rem;
+  }
+  @media (forced-colors: active) {
+    * {
+      scrollbar-color: auto;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition: none !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
